@@ -1,12 +1,12 @@
 # Retail Loyalty Data Privacy & Sharing Assessment (Excel)
 
-> **Privacy note:** Prism is a simulated UK retailer used in a bootcamp project, and I am allowed to share the training dataset. I have still left the raw member records and the pseudonymisation key out of this repo—keeping only the final suppressed summary, screenshots, slides, and method. The whole point of this project was not sharing member-level data unnecessarily, so I wanted the repo to follow the same rule.
+> **Privacy note:** Prism is a simulated UK retailer used in a bootcamp project, and I am allowed to share the training dataset. I have still left the raw member records and the pseudonymisation key out of this repo, keeping only the final suppressed summary, screenshots, slides, and method. The whole point of this project was not sharing member-level data unnecessarily, so I wanted the repo to follow the same rule.
 
 ## What this project is about
 
 During Week 3 of the Data Analytics Skills Bootcamp at **iO Sphere** (November 2026), our team of four (**Prism Guardians**) was given a real-world-style brief:
 
-*A simulated UK online retailer (**Prism**) wants to share its **Prism+** loyalty dataset with an external marketing partner for a joint campaign. Can we share it—and if so, in what form?*
+*A simulated UK online retailer (**Prism**) wants to share its **Prism+** loyalty dataset with an external marketing partner for a joint campaign. Can we share it, and if so, in what form?*
 
 I took the role of **Data Lead**. I handled the Excel data cleaning, re-identification checks, aggregate suppression, and pseudonymised prototype (building, checking, taking the screenshots, and writing up the build log), then presented the data evidence section to our simulated Data Protection Officer (DPO).
 
@@ -20,7 +20,7 @@ I took the role of **Data Lead**. I handled the Excel data cleaning, re-identifi
 
 **Do not share the customer-level file.**
 
-We recommended sharing **only a suppressed regional summary** (member count, average transactions, and average revenue grouped by UK region and loyalty tier)—and only after checking that hidden figures cannot be worked out from the remaining numbers, agreeing a clear retention deadline (deletion within 30 days after the campaign ends), and sending the file securely rather than by email attachment.
+We recommended sharing **only a suppressed regional summary** (member count, average transactions, and average revenue grouped by UK region and loyalty tier), and only after checking that hidden figures cannot be worked out from the remaining numbers, agreeing a clear retention deadline (deletion within 30 days after the campaign ends), and sending the file securely rather than by email attachment.
 
 Direct marketing emails or texts to members are a separate issue: the existing sign-up box was pre-ticked and did not name the partner, so it cannot be used as valid permission.
 
@@ -61,7 +61,7 @@ To measure that risk before cleaning, I used `COUNTIFS` across the **3,757 start
 | **Lab 2:** `region` + `tier` + `registration year` | **12** | **178** |
 | **Change** | **Down 97.8%** | **Down 89.1%** |
 
-Switching from city and month to region and year made a big difference—but **12 people were still completely alone** (for example, the only Platinum member in Wales, or the only Gold member in the East of England). That proved we could not call the cleaned member-level file anonymous.
+Switching from city and month to region and year made a big difference, but **12 people were still completely alone** (for example, the only Platinum member in Wales, or the only Gold member in the East of England). That proved we could not call the cleaned member-level file anonymous.
 
 ![Privacy lab formulas and group counts](screenshots/01_privacy_lab_formula_count.png)
 
@@ -71,12 +71,12 @@ Switching from city and month to region and year made a big difference—but **1
 
 We built two versions so the DPO could see the trade-off clearly:
 
-### Output A — Candidate to share (Suppressed aggregate)
+### Output A – Candidate to share (Suppressed aggregate)
 
 * A PivotTable grouping the **3,726 clean records** by `region` and `tier` (`Bronze`, `Silver`, `Gold`, `Platinum`).
 * Only 3 metrics included: **member count**, **average transactions**, and **average revenue**.
 * **Grand Totals and Subtotals turned OFF** so nobody can work out a hidden cell by subtracting visible rows from a total.
-* Any group with **fewer than 10 members** was suppressed—along with both averages for that group so small-group spending cannot be guessed.
+* Any group with **fewer than 10 members** was suppressed, along with both averages for that group so small-group spending cannot be guessed.
 * In total, **20 out of 50 region–tier groups** were suppressed.
 
 | Before suppression | After suppression |
@@ -132,5 +132,5 @@ We built two versions so the DPO could see the trade-off clearly:
 
 ## Context & caveats
 
-* All figures come from simulated training data. Using `< 10` as a suppression threshold is a practical project control, not a blanket legal guarantee—real data would need formal reconstruction checks and DPO sign-off before release.
+* All figures come from simulated training data. Using `< 10` as a suppression threshold is a practical project control, not a universal legal guarantee; real data would need formal reconstruction checks and DPO sign-off before release.
 * I am building this repo as part of my data analytics learning portfolio, so feedback or spotted mistakes are always welcome.
